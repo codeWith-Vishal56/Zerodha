@@ -1,0 +1,6 @@
+
+{
+  "scripts": {
+    "build": "npm run build --prefix Frontend && npm run build --prefix Dashboard && mkdir -p Frontend/dist/dashboard && cp -R Dashboard/dist/. Frontend/dist/dashboard/"
+  }
+}

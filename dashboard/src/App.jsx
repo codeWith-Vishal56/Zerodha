@@ -7,7 +7,7 @@ function App() {
 
   return (
     <>
-      <BrowserRouter>
+      <BrowserRouter basename="/dashboard">
       <Routes>
         <Route path="/*" element={<Home />} />
       </Routes>
