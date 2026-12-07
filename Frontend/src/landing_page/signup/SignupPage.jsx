@@ -48,7 +48,7 @@ function SignupPage() {
           withCredentials: true,
         },
       );
-      window.location.href = "http://127.0.0.1:5174/";
+      window.location.href = "https://zerodha-dashboard-virid-nine.vercel.app/";
       console.log("response", response);
       setMessageType("success");
       setMessage(response.data.message);
@@ -74,7 +74,7 @@ function SignupPage() {
           withCredentials: true,
         },
       );
-      window.location.href = "http://127.0.0.1:5174/";
+      window.location.href = "https://zerodha-dashboard-virid-nine.vercel.app/";
       setMessage(response.data.message);
       setMessageType("success");
       console.log("response", response);

@@ -29,7 +29,7 @@ const Home = () => {
   useEffect(() => {
     if (!isChecking && !isAuthenticated) {
       window.location.replace(
-        "http://127.0.0.1:5173/signup?message=login-required",
+        "https://zerodha-three-indol.vercel.app/signup?message=login-required",
       );
     }
   }, [isChecking, isAuthenticated]);
