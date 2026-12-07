@@ -11,7 +11,7 @@ const Home = () => {
   useEffect(() => {
     const checkAuth = async () => {
       try {
-        const response = await axios.get("https://zerodha-fvpr.onrender.com/auth/status", {
+        const response = await axios.get("/api/auth/status", {
           withCredentials: true,
         });
         setisAuthenticated(response.data.authenticated);
@@ -29,7 +29,7 @@ const Home = () => {
   useEffect(() => {
     if (!isChecking && !isAuthenticated) {
       window.location.replace(
-        "https://zerodha-three-indol.vercel.app/signup?message=login-required",
+        "/signup?message=login-required",
       );
     }
   }, [isChecking, isAuthenticated]);

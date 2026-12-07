@@ -12,7 +12,7 @@ const SellActionWindow = ({ uid }) => {
     
       useEffect(() => {
   axios
-    .get(`https://zerodha-fvpr.onrender.com/Order/${uid}`)
+    .get(`/api/Order/${uid}`)
     .then((res) => {
       setorders(res.data);
     //   console.log(res);
@@ -25,7 +25,7 @@ const SellActionWindow = ({ uid }) => {
   const [stockPrice, setStockPrice] = useState(0.0);
 
   const handleSellClick = () => {
-    axios.post("https://zerodha-fvpr.onrender.com/newOrder", {
+    axios.post("/api/newOrder", {
       name: uid,
       qty: stockQuantity,
       price: stockPrice,

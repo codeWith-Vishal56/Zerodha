@@ -42,13 +42,13 @@ function SignupPage() {
       setMessage("");
 
       const response = await axios.post(
-        "https://zerodha-fvpr.onrender.com/signup",
+        "/api/signup",
         formData,
         {
           withCredentials: true,
         },
       );
-      window.location.href = "https://zerodha-dashboard-virid-nine.vercel.app/";
+      window.location.href = "/dashboard/";
       console.log("response", response);
       setMessageType("success");
       setMessage(response.data.message);
@@ -68,13 +68,13 @@ function SignupPage() {
       setMessage("");
 
       const response = await axios.post(
-        "https://zerodha-fvpr.onrender.com/login",
+        "/api/login",
         formData,
         {
           withCredentials: true,
         },
       );
-      window.location.href = "https://zerodha-dashboard-virid-nine.vercel.app/";
+      window.location.href = "/dashboard/";
       setMessage(response.data.message);
       setMessageType("success");
       console.log("response", response);

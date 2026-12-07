@@ -8,7 +8,7 @@ const Holdings = () => {
 
 
   useEffect(() => {
-    axios.get("https://zerodha-fvpr.onrender.com/holdings").then((res) => {
+    axios.get("/api/holdings").then((res) => {
       console.log(res.data);
       setAllHoldings(res.data);
     });

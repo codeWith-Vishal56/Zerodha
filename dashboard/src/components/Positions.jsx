@@ -7,7 +7,7 @@ const Positions = () => {
 
 
   useEffect(() => {
-    axios.get("https://zerodha-fvpr.onrender.com/positions").then((res) => {
+    axios.get("/api/positions").then((res) => {
       console.log(res.data);
       setpositions(res.data);
     });
