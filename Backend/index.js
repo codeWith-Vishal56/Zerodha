@@ -9,7 +9,10 @@ const MongoStore = require("connect-mongo").default;
 
 app.use(
   cors({
-    origin: ["http://127.0.0.1:5173", "http://127.0.0.1:8080","http://127.0.0.1:5174"],
+    origin: [
+      "https://zerodha-dashboard-virid-nine.vercel.app/",
+      "https://zerodha-three-indol.vercel.app",
+    ],
     credentials: true,
   }),
 );
@@ -46,6 +49,9 @@ passport.use(new LocalStrategy(User.authenticate()));
 passport.serializeUser(User.serializeUser());
 passport.deserializeUser(User.deserializeUser());
 
+
+app.set("trust proxy", 1);
+
 // express session
 
 const sessionOptions = {
@@ -62,8 +68,8 @@ const sessionOptions = {
   cookie: {
     maxAge: 7 * 24 * 60 * 60 * 1000,
     httpOnly: true,
-    secure: false,
-    sameSite: "lax",
+    secure: true,
+    sameSite: "none",
   },
 };
 
@@ -102,7 +108,6 @@ const getOrders = async (req, res) => {
 // USer
 
 const signup = async (req, res) => {
-
   const { username, email, password } = req.body;
 
   try {
@@ -127,7 +132,6 @@ const signup = async (req, res) => {
         },
       });
     });
-
   } catch (err) {
     return res.status(400).json({
       err: err.name,
@@ -179,35 +183,33 @@ const login = (req, res, next) => {
   }
 };
 
-const authenticate = (req,res)=>{
+const authenticate = (req, res) => {
   if (req.isAuthenticated()) {
-    console.log("User",req.user);
+    console.log("User", req.user);
     return res.status(200).json({
-      authenticated:true,
+      authenticated: true,
       user: {
         username: req.user.username,
-        email: req.user.email
-      }
-    })
+        email: req.user.email,
+      },
+    });
   }
 
   return res.status(401).json({
-    authenticated:false,
-    errMsg:"User not authenticated"
-  })
+    authenticated: false,
+    errMsg: "User not authenticated",
+  });
+};
 
-
-}
-
-const getOrder = async (req,res) => {
-  const {uid} = req.params;
-  const order = await Orders.findOne({name:uid});
-  console.log("product",order);
-}
+const getOrder = async (req, res) => {
+  const { uid } = req.params;
+  const order = await Orders.findOne({ name: uid });
+  console.log("product", order);
+};
 
 app.post("/signup", signup);
 app.post("/login", login);
-app.get("/auth/status",authenticate)
+app.get("/auth/status", authenticate);
 app.get("/holdings", getHoldings);
 app.get("/positions", getPosition);
 app.post("/newOrder", newOrder);

@@ -11,7 +11,7 @@ const Home = () => {
   useEffect(() => {
     const checkAuth = async () => {
       try {
-        const response = await axios.get("http://127.0.0.1:8080/auth/status", {
+        const response = await axios.get("https://zerodha-fvpr.onrender.com/auth/status", {
           withCredentials: true,
         });
         setisAuthenticated(response.data.authenticated);

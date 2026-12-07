@@ -42,7 +42,7 @@ function SignupPage() {
       setMessage("");
 
       const response = await axios.post(
-        "http://127.0.0.1:8080/signup",
+        "https://zerodha-fvpr.onrender.com/signup",
         formData,
         {
           withCredentials: true,
@@ -68,7 +68,7 @@ function SignupPage() {
       setMessage("");
 
       const response = await axios.post(
-        "http://127.0.0.1:8080/login",
+        "https://zerodha-fvpr.onrender.com/login",
         formData,
         {
           withCredentials: true,

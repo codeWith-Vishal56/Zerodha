@@ -8,7 +8,7 @@ const Holdings = () => {
 
 
   useEffect(() => {
-    axios.get("http://127.0.0.1:8080/holdings").then((res) => {
+    axios.get("https://zerodha-fvpr.onrender.com/holdings").then((res) => {
       console.log(res.data);
       setAllHoldings(res.data);
     });

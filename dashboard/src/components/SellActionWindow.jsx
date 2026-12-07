@@ -12,7 +12,7 @@ const SellActionWindow = ({ uid }) => {
     
       useEffect(() => {
   axios
-    .get(`http://127.0.0.1:8080/Order/${uid}`)
+    .get(`https://zerodha-fvpr.onrender.com/Order/${uid}`)
     .then((res) => {
       setorders(res.data);
     //   console.log(res);
@@ -25,7 +25,7 @@ const SellActionWindow = ({ uid }) => {
   const [stockPrice, setStockPrice] = useState(0.0);
 
   const handleSellClick = () => {
-    axios.post("http://127.0.0.1:8080/newOrder", {
+    axios.post("https://zerodha-fvpr.onrender.com/newOrder", {
       name: uid,
       qty: stockQuantity,
       price: stockPrice,

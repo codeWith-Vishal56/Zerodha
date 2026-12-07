@@ -6,7 +6,7 @@ const Orders = () => {
   const [orders, setorders] = useState([]);
 
   useEffect(() => {
-    axios.get("http://127.0.0.1:8080/Orders").then((res) => {
+    axios.get("https://zerodha-fvpr.onrender.com/Orders").then((res) => {
       setorders(res.data);
       console.log(Array.isArray(res.data));
       console.log(orders);
