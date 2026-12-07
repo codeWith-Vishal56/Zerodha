@@ -13,7 +13,7 @@ const BuyActionWindow = ({ uid }) => {
   const [stockPrice, setStockPrice] = useState(0.0);
   console.log(uid);
   const handleBuyClick = () => {
-    axios.post("http://localhost:8080/newOrder", {
+    axios.post("http://127.0.0.1:8080/newOrder", {
       name: uid,
       qty: stockQuantity,
       price: stockPrice,

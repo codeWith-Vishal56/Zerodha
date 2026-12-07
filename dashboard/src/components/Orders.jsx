@@ -6,12 +6,12 @@ const Orders = () => {
   const [orders, setorders] = useState([]);
 
   useEffect(() => {
-    axios.get("http://localhost:8080/Orders").then((res) => {
+    axios.get("http://127.0.0.1:8080/Orders").then((res) => {
       setorders(res.data);
       console.log(Array.isArray(res.data));
       console.log(orders);
     });
-  }, []);
+  }, [orders]);
 
   return (
     <>
