@@ -12,6 +12,7 @@ app.use(
     origin: [
       "https://zerodha-dashboard-virid-nine.vercel.app/",
       "https://zerodha-three-indol.vercel.app",
+      "https://zerodha-pale-gilt.vercel.app",
     ],
     credentials: true,
   }),
