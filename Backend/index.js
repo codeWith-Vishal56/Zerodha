@@ -96,14 +96,12 @@ const newOrder = async (req, res) => {
 
 const getOrders = async (req, res) => {
   const orders = await Orders.find({});
-  console.log(orders);
   res.json(orders);
 };
 
 // USer
 
 const signup = async (req, res) => {
-  console.log("inside new signup");
 
   const { username, email, password } = req.body;
 
@@ -114,7 +112,6 @@ const signup = async (req, res) => {
     });
 
     const registeredUser = await User.register(newUser, password);
-    console.log(registeredUser);
 
     req.login(registeredUser, function (err) {
       if (err) {
@@ -142,7 +139,6 @@ const signup = async (req, res) => {
 const login = (req, res, next) => {
   try {
     passport.authenticate("local", (err, user, info, status) => {
-      console.log("inside check");
       if (err) {
         console.dir(err);
         return next(err);
@@ -203,6 +199,12 @@ const authenticate = (req,res)=>{
 
 }
 
+const getOrder = async (req,res) => {
+  const {uid} = req.params;
+  const order = await Orders.findOne({name:uid});
+  console.log("product",order);
+}
+
 app.post("/signup", signup);
 app.post("/login", login);
 app.get("/auth/status",authenticate)
@@ -210,3 +212,4 @@ app.get("/holdings", getHoldings);
 app.get("/positions", getPosition);
 app.post("/newOrder", newOrder);
 app.get("/Orders", getOrders);
+app.get("/Order/:uid", getOrder);
